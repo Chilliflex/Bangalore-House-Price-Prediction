@@ -34,6 +34,8 @@ We aim to predict house prices in Bangalore using various machine learning techn
 - Nginx → Web server
 
 ---
+## Project Flow
+![Project Flow](images/projectflow.png)
 
 ## 📂 Project Structure
 ```bash
@@ -49,54 +51,133 @@ BHP/
 
 ## ⚙️ Setup Instructions
 
-### 1️⃣ Clone Repository
+Follow the steps below to set up and run the **Bangalore House Price Prediction** project on your local machine.
+
+---
+
+## 1️⃣ Clone the Repository
 
 ```bash
 git clone https://github.com/Chilliflex/Bangalore-House-Price-Prediction.git
 cd Bangalore-House-Price-Prediction
-```
+````
 
-### 2️⃣ Create Virtual Environment
+---
+
+## 2️⃣ Create a Virtual Environment
 
 ```bash
 python -m venv venv
-venv\Scripts\activate   # On Windows
-source venv/bin/activate  # On Linux/Mac
 ```
 
-### 3️⃣ Install Dependencies
+### Activate the Virtual Environment
+
+#### On Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+#### On Linux/Mac:
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+Install all required Python packages using the requirements file:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4️⃣ Run Flask Server
+---
+
+## 4️⃣ Run Flask Server (Local Development)
+
+Start the Flask server by running:
 
 ```bash
-cd server
-python server.py
+python server/server.py
 ```
 
-Server will start at 👉 `http://127.0.0.1:5000`
+Once started, the backend API will be available at:
 
-### 5️⃣ Run Frontend
-
-* Open `client/index.html` in a browser.
-* Enter details (square feet, BHK, etc.), and the site will display predicted prices.
+```
+http://127.0.0.1:5000
+```
 
 ---
 
-## 🔧 Running with Nginx
+## 5️⃣ Run Frontend (Without Nginx)
 
-1. Install **Nginx** on your machine.
-2. Replace the `nginx.conf` file inside `nginx/conf/` with the provided config.
-3. Run `nginx.exe`.
-4. Start Flask server with PyCharm:
+1. Open the following file manually in your browser:
 
-   ```bash
-   python server.py
    ```
-5. Access the website via browser.
+   client/index.html
+   ```
+
+2. Enter property details (square footage, BHK, bathrooms, location).
+
+3. The predicted price will be displayed on the same page.
+
+---
+
+## 6️⃣ Running with Nginx (Optional)
+
+### Install Nginx
+
+Download and install Nginx from:
+
+```
+https://nginx.org/download/nginx-1.29.2.zip
+```
+
+### Replace Configuration File
+
+Replace the default file inside:
+
+```
+nginx/conf/nginx.conf
+```
+
+with the provided configuration file in this project.
+
+### Start Nginx
+
+```bash
+nginx.exe
+```
+
+### Start Flask Server
+
+```bash
+python server/server.py
+```
+
+### Test the Deployment
+
+Open your browser and visit:
+
+```
+http://localhost
+```
+
+You should see the “Welcome to Nginx” page initially, and the Flask app will serve at:
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+✅ **Setup Complete!**
+Your Bangalore House Price Prediction app is now ready to run locally or through Nginx.
+
+
 
 ---
 
@@ -124,6 +205,8 @@ This project demonstrates many important data science concepts:
 
 ---
 
-```
+
+
+
 
 
